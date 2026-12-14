@@ -143,6 +143,14 @@ namespace RoundedTB
                     for (int i = 0; i < len; i++)
                     {
                         child = children.GetElement(i);
+                        // Some builds list tray icons in this frame too; they are not part of the app list
+                        string id = child.CurrentAutomationId;
+                        if (id == "SystemTrayIcon" || id == "NotifyItemIcon")
+                        {
+                            Marshal.ReleaseComObject(child);
+                            child = null;
+                            continue;
+                        }
                         tagRECT r = child.CurrentBoundingRectangle;
                         if (leftRect == null || r.left < leftRect.Value.left)
                         {

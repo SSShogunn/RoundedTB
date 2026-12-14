@@ -109,7 +109,8 @@ namespace RoundedTB
 
                         for (int current = 0; current < taskbars.Count; current++)
                         {
-                            if (taskbars[current].TaskbarHwnd == IntPtr.Zero || taskbars[current].AppListHwnd == IntPtr.Zero)
+                            // Newer Windows 11 builds have no legacy app list window; the XAML frame is used instead
+                            if (taskbars[current].TaskbarHwnd == IntPtr.Zero || (taskbars[current].AppListHwnd == IntPtr.Zero && taskbars[current].AppListXaml?.GetWindowRect() == null))
                             {
                                 taskbars.ForEach(t => t.Dispose());
                                 taskbars = Taskbar.GenerateTaskbarInfo(mw.interaction.IsWindows11());
